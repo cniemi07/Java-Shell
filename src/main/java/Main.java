@@ -7,13 +7,14 @@ public class Main {
          boolean isValid = false;
          Scanner input = new Scanner(System.in);
          String command = input.nextLine();
+         String err_msg = command + ": command not found";
          if (isValid)
          {
 
          }
          else
          {
-            System.out.println(command + ": command not found");
+            System.out.println(err_msg);
          }
          
     }
