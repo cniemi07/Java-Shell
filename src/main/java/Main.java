@@ -26,10 +26,11 @@ public class Main {
         }
           else if (parts[0].equalsIgnoreCase("type")) 
           {
-            if (parts.length >  1 && parts[1].equals("echo") || parts[1].equals("exit") || parts[1].equals("type")) {
+            if (parts.length >  1 && (parts[1].equalsIgnoreCase("echo") ||
+             parts[1].equalsIgnoreCase("exit") || parts[1].equalsIgnoreCase("type"))) {
                 System.out.println(parts[1] + " is a shell builtin");
             }
-            else {
+            else if (parts.length > 1){
                 System.out.println(parts[1] + ": not found");
             }
           }
