@@ -20,9 +20,9 @@ public class Main {
        
         if (parts[0].equalsIgnoreCase("echo")) 
         {
-            String echo = command.substring(4);
-            System.out.println(echo);
-
+            if (parts.length > 1){
+            System.out.println(parts[1]);
+            }
         }
         else{
         err_msg = command + ": command not found";
