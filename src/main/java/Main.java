@@ -14,11 +14,13 @@ public class Main {
         if (command.trim().isEmpty()) {
             continue;
         }
-        if ("exit".equalsIgnoreCase(command)) break;
+        String[] parts = command.split(" ", 2);
+
+        if (parts[1].ignoreCaseEquals("exit")) break;
        
-        if (command.startsWith("echo")) 
+        if (parts[1].ignoreCaseEquals("echo")) 
         {
-            String echo = command.substring(5);
+            String echo = command.substring(4);
             System.out.println(echo);
 
         }
