@@ -14,7 +14,7 @@ public class Main {
         if (command.trim().isEmpty()) {
             continue;
         }
-        if (command.toLowerCase().equals("exit"))
+        if ("exit".equalsIgnoreCase(command))
         {break;}
         err_msg = command + ": command not found";
          
