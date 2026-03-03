@@ -33,7 +33,7 @@ public class Main {
                 {
                     echo[i] = parts[i+1];
                 }
-            System.out.println(echo);
+            System.out.println(String.joing(" ", echo));
             }
         }
           else if (cmd.equalsIgnoreCase("type")) 
