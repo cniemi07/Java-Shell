@@ -11,6 +11,9 @@ public class Main {
       
         
         command = input.nextLine();
+        if (!command.trim().isEmpty()) {
+            continue;
+        }
         err_msg = command + ": command not found";
          
         System.out.println(err_msg);
