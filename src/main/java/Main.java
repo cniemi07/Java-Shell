@@ -18,7 +18,8 @@ public class Main {
        
         if (command.startsWith("echo")) 
         {
-            System.out.println(command);
+            String echo = command.substring(5);
+            System.out.println(echo);
             System.out.println();
         }
         else{
