@@ -13,7 +13,7 @@ public class Main {
          }
          else
          {
-            System.out.println(command + ": command not found")
+            System.out.println(command + ": command not found");
          }
          
     }
