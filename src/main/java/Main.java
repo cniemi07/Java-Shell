@@ -7,7 +7,7 @@ public class Main {
  String command;
  String err_msg;
        while(true){
-         System.out.print("$ ");
+         System.out.print("$");
       
         
         command = input.nextLine();
