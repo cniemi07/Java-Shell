@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.Scanner;
 
 public class Main {
@@ -15,23 +16,35 @@ public class Main {
             continue;
         }
         String[] parts = command.split(" ", 2);
+        String cmd = parts[0];
+        String arg = parts[1];
 
-        if (parts[0].equalsIgnoreCase("exit")) break;
+        if (cmd.equalsIgnoreCase("exit")) break;
        
-        else if (parts[0].equalsIgnoreCase("echo")) 
+        else if (cmd.equalsIgnoreCase("echo")) 
         {
             if (parts.length > 1){
-            System.out.println(parts[1]);
+            System.out.println(arg);
             }
         }
-          else if (parts[0].equalsIgnoreCase("type")) 
+          else if (cmd.equalsIgnoreCase("type")) 
           {
-            if (parts.length >  1 && (parts[1].equalsIgnoreCase("echo") ||
-             parts[1].equalsIgnoreCase("exit") || parts[1].equalsIgnoreCase("type"))) {
-                System.out.println(parts[1] + " is a shell builtin");
+            if (parts.length >  1 && (arg.equalsIgnoreCase("echo") ||
+             arg.equalsIgnoreCase("exit") || arg.equalsIgnoreCase("type"))) {
+                System.out.println(arg + " is a shell builtin");
             }
+           
+            
             else if (parts.length > 1){
-                System.out.println(parts[1] + ": not found");
+                 String pathEnv = System.getenv("PATH");
+                 String [] directories = pathEnv.split(File.pathSeparator);
+                 for (int i = 0; i < directories.length;i++){
+                    File f = new File(directories[i] + "\\"  + arg);
+                    if (f.exists() && f.isFile && f.canExecute()) {
+                        System.out.println(arg + " is " + f);
+                    }
+                    else if (!f.exists) System.out.println(arg +  ": not found");
+                 }
             }
           }
         else{
