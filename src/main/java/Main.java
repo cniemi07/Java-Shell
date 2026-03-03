@@ -18,7 +18,7 @@ public class Main {
        
         if (command.startsWith("echo")) 
         {
-            System.out.println(command - "echo ");
+            System.out.println(command);
             System.out.println();
         }
         else{
