@@ -30,22 +30,25 @@ public class Main {
         }
           else if (cmd.equalsIgnoreCase("type")) 
           {
-            if (parts.length >  1){
+            if (arg == null){
+                continue;
+            }
+          
 
-               if {(arg.equalsIgnoreCase("echo") ||
+            else if (arg.equalsIgnoreCase("echo") ||
              arg.equalsIgnoreCase("exit") || arg.equalsIgnoreCase("type")) {
                 System.out.println(arg + " is a shell builtin");
             }
-        }
+        
             
-            else if (parts.length > 1){
+            else {
                 boolean found = false;
                  String pathEnv = System.getenv("PATH");
                  String [] directories = pathEnv.split(File.pathSeparator);
                  for (int i = 0; i < directories.length;i++){
                     File f = new File(directories[i], arg);
                     if (f.exists() && f.isFile() && f.canExecute()) {
-                        System.out.println(arg + " is " + f);
+                        System.out.println(arg + " is " + f.getPath());
                         found  = true;
                         break;
                     }
