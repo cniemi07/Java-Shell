@@ -30,7 +30,7 @@ public class Main {
                 System.out.println(parts[1] + " is a shell builtin");
             }
             else {
-                System.out.println(parts[1] + ": is an invalid command");
+                System.out.println(parts[1] + ": not found");
             }
           }
         else{
