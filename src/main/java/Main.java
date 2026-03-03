@@ -8,6 +8,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         Scanner input = new Scanner(System.in);
+        String command;
 
         Set<String> BUILTINS = new HashSet<>();
         BUILTINS.add("echo");
@@ -20,13 +21,14 @@ public class Main {
 
             System.out.print("$ ");
 
-            String command = input.nextLine();
+            command = input.nextLine();
             if (command.trim().isEmpty()) {
                 continue;
             }
 
             String[] parts = command.split("\\s+");
             String cmd = parts[0];
+            String executableFile = null;
 
             if (cmd.equals("exit")) {
                 break;
@@ -37,13 +39,15 @@ public class Main {
                 if (parts.length > 1) {
                     for (int i = 1; i < parts.length; i++) {
                         System.out.print(parts[i]);
+
                         if (i < parts.length - 1) {
                             System.out.print(" ");
                         }
                     }
+                    System.out.println();
+                } else {
+                    System.out.println();
                 }
-
-                System.out.println();
             }
 
             else if (cmd.equals("type")) {
@@ -52,29 +56,34 @@ public class Main {
                     continue;
                 }
 
-                String target = parts[1];
+                else if (BUILTINS.contains(parts[1])) {
+                    System.out.println(parts[1] + " is a shell builtin");
+                }
 
-                if (BUILTINS.contains(target)) {
-                    System.out.println(target + " is a shell builtin");
-                } else {
-                    String executableFile = findExecutable(target);
+                else {
+
+                    executableFile = findExecutable(parts[1]);
 
                     if (executableFile == null) {
-                        System.out.println(target + ": not found");
+                        System.out.println(parts[1] + ": not found");
                     } else {
-                        System.out.println(target + " is " + executableFile);
+                        System.out.println(parts[1] + " is " + executableFile);
                     }
                 }
             }
 
             else {
 
-                String executableFile = findExecutable(cmd);
+                executableFile = findExecutable(cmd);
 
                 if (executableFile == null) {
                     System.err.println(cmd + ": command not found");
-                } else {
+                }
+
+                else {
+
                     ProcessBuilder pb = new ProcessBuilder(parts);
+
                     pb.inheritIO();
                     Process p = pb.start();
                     p.waitFor();
@@ -84,30 +93,37 @@ public class Main {
     }
 
     static boolean isValid(File f) {
-        return f.exists() && f.isFile() && f.canExecute();
+        return (f.exists() && f.isFile() && f.canExecute());
     }
 
     static String findExecutable(String cmd) {
 
         if (cmd.contains("/")) {
+
             File f = new File(cmd);
-            return isValid(f) ? cmd : null;
-        }
 
-        String pathEnv = System.getenv("PATH");
-        if (pathEnv == null) {
-            return null;
-        }
-
-        String[] directories = pathEnv.split(File.pathSeparator);
-
-        for (String dir : directories) {
-            File f = new File(dir, cmd);
             if (isValid(f)) {
-                return f.getAbsolutePath();
+                return cmd;
+            } else {
+                return null;
             }
         }
 
-        return null;
+        else {
+
+            String pathEnv = System.getenv("PATH");
+            if (pathEnv == null) return null;
+
+            String[] directories = pathEnv.split(File.pathSeparator);
+
+            for (int i = 0; i < directories.length; i++) {
+                File f = new File(directories[i], cmd);
+                if (isValid(f)) {
+                    return f.getAbsolutePath();
+                }
+            }
+
+            return null;
+        }
     }
 }
