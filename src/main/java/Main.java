@@ -28,16 +28,17 @@ public class Main {
             else if (cmd.equalsIgnoreCase("echo")) {
 
                 if (parts.length > 1) {
-
-                    System.out.println(parts[1]);
-
-                    for (int i = 2; i < parts.length; i++) {
-                        System.out.print(parts[i]);
+             for (int i = 1; i < parts.length; i++) {
+                 System.out.print(parts[i]);
+                 
+                    if (i < parts.length - 1) {
+                        System.out.print(" ");
                     }
-
-                } else {
-                    System.out.println();
                 }
+                    System.out.println();
+             } else {
+                  System.out.println();
+                    }
             }
 
             else if (cmd.equalsIgnoreCase("type")) {
