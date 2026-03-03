@@ -93,7 +93,7 @@ public class Main {
              //   for (int i = 0; i < parts.length; i++){
                    // argv[i+1] = parts[i];
              //   }
-                ProcessBuilder pb =  new ProcessBuilder(executableFile, parts);
+                ProcessBuilder pb =  new ProcessBuilder(parts);
     
                  pb.inheritIO();
                  Process p = pb.start();
