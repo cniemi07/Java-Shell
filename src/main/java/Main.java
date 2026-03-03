@@ -28,7 +28,12 @@ public class Main {
         else if (cmd.equalsIgnoreCase("echo")) 
         {
             if (parts.length > 1){
-            System.out.println(parts[1]);
+                String[] echo = new String[parts.length - 1];
+                for (int i = 0; i < echo.length; i++)
+                {
+                    echo[i] = parts[i+1];
+                }
+            System.out.println(echo);
             }
         }
           else if (cmd.equalsIgnoreCase("type")) 
