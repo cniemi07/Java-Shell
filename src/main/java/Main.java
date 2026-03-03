@@ -16,9 +16,9 @@ public class Main {
         }
         if ("exit".equalsIgnoreCase(command)) break;
        
-        if ("echo".equalsIgnoreCase(command)) 
+        if (command.startsWith("echo")) 
         {
-            System.out.println(command);
+            System.out.println(command - "echo ");
             System.out.println();
         }
         else{
