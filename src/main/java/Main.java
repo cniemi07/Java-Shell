@@ -17,7 +17,7 @@ public class Main {
         }
         String[] parts = command.split(" ", 2);
         String cmd = parts[0];
-        String arg = parts[1];
+        if (parts.length > 1) String arg = parts[1];
 
         if (cmd.equalsIgnoreCase("exit")) break;
        
@@ -39,12 +39,14 @@ public class Main {
                  String pathEnv = System.getenv("PATH");
                  String [] directories = pathEnv.split(File.pathSeparator);
                  for (int i = 0; i < directories.length;i++){
-                    File f = new File(directories[i] + "\\"  + arg);
+                    File f = new File(directories[i], arg);
                     if (f.exists() && f.isFile() && f.canExecute()) {
                         System.out.println(arg + " is " + f);
+                        break;
                     }
-                    else if (!f.exists()) System.out.println(arg +  ": not found");
+                    
                  }
+                 if (!f.exists()) System.out.println(arg +  ": not found");
             }
           }
         else{
