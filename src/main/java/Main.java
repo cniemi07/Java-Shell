@@ -18,15 +18,15 @@ public class Main {
 
         if (parts[0].equalsIgnoreCase("exit")) break;
        
-        if (parts[0].equalsIgnoreCase("echo")) 
+        else if (parts[0].equalsIgnoreCase("echo")) 
         {
             if (parts.length > 1){
             System.out.println(parts[1]);
             }
         }
-          if (parts[0].equalsIgnoreCase("type")) 
+          else if (parts[0].equalsIgnoreCase("type")) 
           {
-            if (parts[1].equals("echo" || "exit" || "type")) {
+            if (parts.length >  1 && parts[1].equals("echo") || parts[1].equals("exit") || parts[1].equals("type")) {
                 System.out.println(parts[1] + " is a shell builtin");
             }
             else {
