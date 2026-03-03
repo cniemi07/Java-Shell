@@ -16,7 +16,7 @@ public class Main {
         }
         String[] parts = command.split(" ", 2);
 
-        if (parts[0].equalsIgnoreCasequals("exit")) break;
+        if (parts[0].equalsIgnoreCase("exit")) break;
        
         if (parts[0].equalsIgnoreCase("echo")) 
         {
