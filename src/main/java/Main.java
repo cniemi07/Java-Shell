@@ -2,15 +2,19 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-       
+
+ Scanner input = new Scanner(System.in);
+ String command;
+ String err_msg;
+       while(true){
          System.out.print("$ ");
       
-         Scanner input = new Scanner(System.in);
-         String command = input.nextLine();
-         String err_msg = command + ": command not found";
+        
+        command = input.nextLine();
+        err_msg = command + ": command not found";
          
-            System.out.println(err_msg);
+        System.out.println(err_msg);
        
-         
+       }    
     }
 }
