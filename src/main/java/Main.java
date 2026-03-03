@@ -30,11 +30,12 @@ public class Main {
         }
           else if (cmd.equalsIgnoreCase("type")) 
           {
-            if (parts.length >  1 && (arg.equalsIgnoreCase("echo") ||
+            if (parts.length >  1){
+               if { (arg.equalsIgnoreCase("echo") ||
              arg.equalsIgnoreCase("exit") || arg.equalsIgnoreCase("type"))) {
                 System.out.println(arg + " is a shell builtin");
             }
-           
+        }
             
             else if (parts.length > 1){
                 boolean found = false;
