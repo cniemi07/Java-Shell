@@ -27,7 +27,10 @@ public class Main {
           if (parts[0].equalsIgnoreCase("type")) 
           {
             if (parts[1].equals("echo" || "exit" || "type")) {
-                System.out.println(parts[1] + "is a shell builtin")
+                System.out.println(parts[1] + " is a shell builtin");
+            }
+            else {
+                System.out.println(parts[1] + ": is an invalid command");
             }
           }
         else{
