@@ -20,7 +20,7 @@ public class Main {
         {
             String echo = command.substring(5);
             System.out.println(echo);
-            System.out.println();
+
         }
         else{
         err_msg = command + ": command not found";
