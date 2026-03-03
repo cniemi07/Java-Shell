@@ -2,118 +2,126 @@ import java.io.File;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) throws Exception {
 
- Scanner input = new Scanner(System.in);
- String command;
- String err_msg;
- 
-       while(true){
-       
-         System.out.print("$ ");
-      
-        
-        command = input.nextLine();
-        if (command.trim().isEmpty()) {
-            continue;
-        }
-        String[] parts = command.split(" ");
-        String cmd = parts[0];
-        String arg = null;
-        String executableFile = null;
-       
+        Scanner input = new Scanner(System.in);
+        String command;
 
-        if (cmd.equalsIgnoreCase("exit")) break;
-       
-        else if (cmd.equalsIgnoreCase("echo")) 
-        {
-            if (parts.length > 1){
-                String[] echo = new String[parts.length - 1];
-                for (int i = 0; i < echo.length; i++)
-                {
-                    echo[i] = parts[i+1];
-                }
-            System.out.println(String.join(" ", echo));
-            }
-        }
-          else if (cmd.equalsIgnoreCase("type")) 
-          {
-            if (parts.length < 2){
+        while (true) {
+
+            System.out.print("$ ");
+
+            command = input.nextLine();
+            if (command.trim().isEmpty()) {
                 continue;
             }
-          
 
-            else if (parts[1].equalsIgnoreCase("echo") ||
-             parts[1].equalsIgnoreCase("exit") || parts[1].equalsIgnoreCase("type")) {
-                System.out.println(parts[1] + " is a shell builtin");
+            String[] parts = command.split(" ");
+            String cmd = parts[0];
+            String executableFile = null;
+
+            if (cmd.equalsIgnoreCase("exit")) {
+                break;
             }
-        
-            
-            else {
-            
-                 String pathEnv = System.getenv("PATH");
-                 String [] directories = pathEnv.split(File.pathSeparator);
-                 for (int i = 0; i < directories.length;i++){
-                    File f = new File(directories[i], parts[1]);
-                    if (isValid(f)) {
-                        System.out.println(parts[1] + " is " + f.getPath());
-                       executableFile = f.getAbsolutePath();
-            
-                        break;
-                    }
-                    
-                }
-                 if (executableFile == null) System.out.println(parts[1] +  ": not found");
-                 
-            }
-          }
-        else{
 
+            else if (cmd.equalsIgnoreCase("echo")) {
 
+                if (parts.length > 1) {
 
-            if (cmd.contains("/")){
-                 File f = new File(cmd);
-                    if (isValid(f)) {
-                        executableFile = cmd;
-            }
-        }
-            else {
-           
-                 String pathEnv = System.getenv("PATH");
-                 String [] directories = pathEnv.split(File.pathSeparator);
-                 for (int i = 0; i < directories.length; i++){
-                    File f = new File(directories[i], cmd);
-                    if (isValid(f)) {
-                        executableFile = f.getAbsolutePath();
-                        break;
+                    System.out.println(parts[1]);
+
+                    for (int i = 2; i < parts.length; i++) {
+                        System.out.print(parts[i]);
                     }
 
-                 }
+                } else {
+                    System.out.println();
                 }
-            if (executableFile == null)  System.out.println(cmd + ": command not found");
+            }
+
+            else if (cmd.equalsIgnoreCase("type")) {
+
+                if (parts.length < 2) {
+                    continue;
+                }
+
+                else if (
+                    parts[1].equalsIgnoreCase("echo") ||
+                    parts[1].equalsIgnoreCase("exit") ||
+                    parts[1].equalsIgnoreCase("type")
+                ) {
+                    System.out.println(parts[1] + " is a shell builtin");
+                }
+
+                else {
+
+                    executableFile = findExecutable(parts[1]);
+
+                    if (executableFile == null) {
+                        System.out.println(parts[1] + ": not found");
+                    } else {
+                        System.out.println(parts[1] + " is " + executableFile);
+                    }
+                }
+            }
 
             else {
-               // String[] argv = new String[parts.length+1];
-              //  argv[0] = executableFile;
-             //   for (int i = 0; i < parts.length; i++){
-                   // argv[i+1] = parts[i];
-             //   }
-                ProcessBuilder pb =  new ProcessBuilder(parts);
-    
-                 pb.inheritIO();
-                 Process p = pb.start();
-                 p.waitFor();
+
+                executableFile = findExecutable(cmd);
+
+                if (executableFile == null) {
+                    System.out.println(cmd + ": command not found");
+                }
+
+                else {
+
+                    ProcessBuilder pb = new ProcessBuilder(parts);
+
+                    pb.inheritIO();
+                    Process p = pb.start();
+                    p.waitFor();
+                }
             }
-           
-        }
-
-
-
-       
-       }    
-    }
-    static boolean isValid(File f){
-        if (f.canExecute() && f.isFile() && f.exists()) return true;
-        else return false;
         }
     }
+
+    static boolean isValid(File f) {
+        if (f.canExecute() && f.isFile() && f.exists()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    static String findExecutable(String cmd) {
+
+        if (cmd.contains("/")) {
+
+            File f = new File(cmd);
+
+            if (isValid(f)) {
+                return cmd;
+            } else {
+                return null;
+            }
+        }
+
+        else {
+
+            String pathEnv = System.getenv("PATH");
+            if (pathEnv == null) return null;
+
+            String[] directories = pathEnv.split(File.pathSeparator);
+
+            for (int i = 0; i < directories.length; i++) {
+                File f = new File(directories[i], cmd);
+                if (isValid(f)) {
+                    return f.getAbsolutePath();
+                }
+            }
+
+            return null;
+        }
+    }
+}
