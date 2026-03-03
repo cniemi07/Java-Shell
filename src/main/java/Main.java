@@ -76,7 +76,7 @@ public class Main {
                 }
 
                 else {
-                    parts[0] = executableFile;
+                    
                     ProcessBuilder pb = new ProcessBuilder(parts);
 
                     pb.inheritIO();
