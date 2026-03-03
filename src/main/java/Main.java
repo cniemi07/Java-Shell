@@ -7,11 +7,11 @@ public class Main {
  String command;
  String err_msg;
        while(true){
-         System.out.print("$");
+         System.out.print("$ ");
       
         
         command = input.nextLine();
-        if (!command.trim().isEmpty()) {
+        if (command.trim().isEmpty()) {
             continue;
         }
         err_msg = command + ": command not found";
