@@ -17,7 +17,7 @@ public class Main {
                 continue;
             }
 
-            String[] parts = command.split(" ");
+            String[] parts = command.split("\\s+");
             String cmd = parts[0];
             String executableFile = null;
 
@@ -30,7 +30,7 @@ public class Main {
                 if (parts.length > 1) {
              for (int i = 1; i < parts.length; i++) {
                  System.out.print(parts[i]);
-                 
+
                     if (i < parts.length - 1) {
                         System.out.print(" ");
                     }
@@ -72,11 +72,11 @@ public class Main {
                 executableFile = findExecutable(cmd);
 
                 if (executableFile == null) {
-                    System.out.println(cmd + ": command not found");
+                    System.err.println(cmd + ": command not found");
                 }
 
                 else {
-
+                    parts[0] = executableFile;
                     ProcessBuilder pb = new ProcessBuilder(parts);
 
                     pb.inheritIO();
