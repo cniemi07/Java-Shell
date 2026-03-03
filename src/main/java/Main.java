@@ -88,8 +88,12 @@ public class Main {
             if (executableFile == null)  System.out.println(cmd + ": command not found");
 
             else {
-                parts[0] = executableFile;
-                ProcessBuilder pb =  new ProcessBuilder(parts);
+                String[] argv = new String[parts.length+1];
+                argv[0] = executableFile;
+                for (int i = 0; i < parts.length; i++){
+                    argv[i+1] = parts[i];
+                }
+                ProcessBuilder pb =  new ProcessBuilder(argv);
     
                  pb.inheritIO();
                  Process p = pb.start();
