@@ -56,7 +56,7 @@ public class Main {
         BUILTINS.add("type");
         BUILTINS.add("pwd");
         BUILTINS.add("cd");
-
+        String currentDirectory = System.getProperty("user.dir");
         while (true) {
 
             System.out.print("$ ");
@@ -112,8 +112,21 @@ public class Main {
                 }
             }
             else if(cmd.equals("pwd")){
-                String userDir = System.getProperty("user.dir");
-                System.out.println(userDir);
+                System.out.println(currentDirectory);
+
+            }
+            else if (cmd.equals("cd")){
+                if (parts.length > 1) {
+                String newPath = parts[1];
+                File f = new File(newPath);
+                if (!f.exists() || !f.isDirectory()){
+                        System.err.println("cd: " + newPath + ": No such file or directory");
+                }
+                else {
+                  currentDirectory = f.getAbsolutePath();
+                }
+            }
+            
 
             }
 
@@ -127,6 +140,8 @@ public class Main {
 
                 else {
                     ProcessBuilder pb = new ProcessBuilder(parts);
+                    File workingDir = new File(currentDirectory);
+                    pb.directory(workingDir);
                     pb.inheritIO();
                     Process p = pb.start();
                     p.waitFor();
