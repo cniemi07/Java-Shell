@@ -111,6 +111,11 @@ public class Main {
                     }
                 }
             }
+            else if(cmd.equals("pwd")){
+                String userDir = System.getProperty("user.dir");
+                System.out.println(userDir);
+
+            }
 
             else {
 
