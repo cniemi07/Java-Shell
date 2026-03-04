@@ -1,14 +1,54 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
 
+    static List<String> tokenize(String command) {
+
+        List<String> tokens = new ArrayList<>();
+        StringBuilder currentToken = new StringBuilder();
+
+        boolean inDoubleQuotes = false;
+        boolean inSingleQuotes = false;
+
+        for (int i = 0; i < command.length(); i++) {
+            char c = command.charAt(i);
+
+            if (c == '"' && !inSingleQuotes) {
+                inDoubleQuotes = !inDoubleQuotes;
+                continue;
+            }
+
+            if (c == '\'' && !inDoubleQuotes) {
+                inSingleQuotes = !inSingleQuotes;
+                continue;
+            }
+
+            if (Character.isWhitespace(c) && !inDoubleQuotes && !inSingleQuotes) {
+                if (currentToken.length() > 0) {
+                    tokens.add(currentToken.toString());
+                    currentToken.setLength(0);
+                }
+                continue;
+            }
+
+            currentToken.append(c);
+        }
+
+        if (currentToken.length() > 0) {
+            tokens.add(currentToken.toString());
+        }
+
+        return tokens;
+    }
+
     public static void main(String[] args) throws Exception {
 
         Scanner input = new Scanner(System.in);
-        String command;
 
         Set<String> BUILTINS = new HashSet<>();
         BUILTINS.add("echo");
@@ -20,14 +60,18 @@ public class Main {
         while (true) {
 
             System.out.print("$ ");
+            String command = input.nextLine();
 
-            command = input.nextLine();
             if (command.trim().isEmpty()) {
                 continue;
             }
 
-            String[] parts = command.split("\\s+");
+            List<String> tokenList = tokenize(command);
+            if (tokenList.isEmpty()) continue;
+
+            String[] parts = tokenList.toArray(new String[0]);
             String cmd = parts[0];
+
             String executableFile = null;
 
             if (cmd.equals("exit")) {
@@ -39,15 +83,12 @@ public class Main {
                 if (parts.length > 1) {
                     for (int i = 1; i < parts.length; i++) {
                         System.out.print(parts[i]);
-
                         if (i < parts.length - 1) {
                             System.out.print(" ");
                         }
                     }
-                    System.out.println();
-                } else {
-                    System.out.println();
                 }
+                System.out.println();
             }
 
             else if (cmd.equals("type")) {
@@ -61,7 +102,6 @@ public class Main {
                 }
 
                 else {
-
                     executableFile = findExecutable(parts[1]);
 
                     if (executableFile == null) {
@@ -81,9 +121,7 @@ public class Main {
                 }
 
                 else {
-
                     ProcessBuilder pb = new ProcessBuilder(parts);
-
                     pb.inheritIO();
                     Process p = pb.start();
                     p.waitFor();
@@ -93,37 +131,28 @@ public class Main {
     }
 
     static boolean isValid(File f) {
-        return (f.exists() && f.isFile() && f.canExecute());
+        return f.exists() && f.isFile() && f.canExecute();
     }
 
     static String findExecutable(String cmd) {
 
         if (cmd.contains("/")) {
-
             File f = new File(cmd);
+            return isValid(f) ? cmd : null;
+        }
 
+        String pathEnv = System.getenv("PATH");
+        if (pathEnv == null) return null;
+
+        String[] directories = pathEnv.split(File.pathSeparator);
+
+        for (String dir : directories) {
+            File f = new File(dir, cmd);
             if (isValid(f)) {
-                return cmd;
-            } else {
-                return null;
+                return f.getAbsolutePath();
             }
         }
 
-        else {
-
-            String pathEnv = System.getenv("PATH");
-            if (pathEnv == null) return null;
-
-            String[] directories = pathEnv.split(File.pathSeparator);
-
-            for (int i = 0; i < directories.length; i++) {
-                File f = new File(directories[i], cmd);
-                if (isValid(f)) {
-                    return f.getAbsolutePath();
-                }
-            }
-
-            return null;
-        }
+        return null;
     }
 }
